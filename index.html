@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Auditorías en China. Verifique a su proveedor antes de pagar</title>
+  <meta name="description" content="Verificación de proveedores, auditorías de fábrica e inspecciones de calidad en China, con precios publicados. Un servicio de Grupo Oceanic.">
+  <!-- Prototipo interno: no se indexa en buscadores hasta que el dueño lo decida -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap"></noscript>
+  <link rel="stylesheet" href="assets/css/portal.css">
+</head>
+<body>
+
+<!-- Iconos (se dibujan una vez y se reutilizan) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 20 20"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-alerta" viewBox="0 0 20 20"><path d="M10 3.2l7.4 13H2.6l7.4-13z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 8.4v3.8M10 14.4v.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-equis" viewBox="0 0 20 20"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-flecha" viewBox="0 0 20 20"><path d="M4 10h11M11 5.5l4.5 4.5-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sello" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="9.6" fill="none" stroke="currentColor" stroke-width="1"/><path d="M11.2 16.4l3.3 3.3 6.4-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<a class="saltar" href="#servicios">Ir a los servicios</a>
+
+<header class="barra">
+  <div class="contenedor barra__fila">
+    <a class="marca" href="#inicio" aria-label="Auditorías en China, inicio">
+      <svg class="marca__sello" aria-hidden="true"><use href="#i-sello"/></svg>
+      <span class="marca__texto">Auditorías en China<small>un servicio de Grupo Oceanic</small></span>
+    </a>
+    <nav class="barra__nav" aria-label="Secciones">
+      <a href="#servicios">Servicios y precios</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#cobertura">Cobertura</a>
+      <a href="#preguntas">Preguntas</a>
+      <a href="#otros">Otros servicios</a>
+    </nav>
+    <a class="boton boton--primario boton--chico" href="#servicios">Pedir un servicio</a>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- ============ PORTADA ============ -->
+  <section class="portada">
+    <div class="contenedor portada__rejilla">
+      <div class="portada__texto">
+        <p class="antetitulo">Auditorías, inspecciones y control de calidad en China</p>
+        <h1>Antes de girarle a un proveedor en China, sepa quién es.</h1>
+        <p class="entrada">Revisamos la empresa en los registros oficiales de China y, si usted quiere, vamos hasta la fábrica. Le entregamos un reporte con fotos, hallazgos y una recomendación clara. Los precios están publicados aquí y puede pedir el servicio hoy mismo, sin llamadas.</p>
+        <div class="portada__acciones">
+          <a class="boton boton--primario" href="#servicios">Ver servicios y precios</a>
+          <a class="enlace" href="#como-funciona">Cómo funciona <svg class="ico" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+        </div>
+        <p class="portada__nota">Desde 350 dólares por proveedor. Pago por adelantado. Reporte con fotos.</p>
+      </div>
+
+      <!-- La pieza central: lo que el cliente compra es este reporte -->
+      <div class="portada__pieza">
+        <article class="reporte" id="reporte" data-veredicto="aprobar" aria-label="Reporte de ejemplo con datos ficticios">
+          <header class="reporte__cabeza">
+            <div>
+              <p class="reporte__tipo">Reporte de verificación</p>
+              <p class="reporte__empresa" lang="zh">义乌示例贸易有限公司</p>
+              <p class="reporte__empresa-en">Yiwu Shili Trading Co., Ltd.</p>
+            </div>
+            <span class="codigo">DSA</span>
+          </header>
+          <ul class="reporte__filas" id="reporte-filas">
+            <li><span>Registro oficial de la empresa</span><b>Confirmado</b><svg class="ico ico--ok" aria-label="Bien"><use href="#i-check"/></svg></li>
+            <li><span>Licencia comercial</span><b>Vigente</b><svg class="ico ico--ok" aria-label="Bien"><use href="#i-check"/></svg></li>
+            <li><span>Procesos legales en curso</span><b>Ninguno</b><svg class="ico ico--ok" aria-label="Bien"><use href="#i-check"/></svg></li>
+            <li><span>Lista negra y morosidad</span><b>Sin registros</b><svg class="ico ico--ok" aria-label="Bien"><use href="#i-check"/></svg></li>
+          </ul>
+          <footer class="reporte__pie">
+            <p class="reporte__rotulo">Recomendación</p>
+            <p class="reporte__frase" id="reporte-frase">Todo coincide con lo que el proveedor le dijo. Puede avanzar con la orden.</p>
+          </footer>
+          <span class="sello" id="reporte-sello" aria-hidden="true">Aprobar</span>
+          <p class="reporte__aviso">Ejemplo con datos ficticios</p>
+        </article>
+
+        <div class="resultados">
+          <p id="resultados-rotulo">Vea los tres resultados posibles</p>
+          <div class="resultados__botones" role="group" aria-labelledby="resultados-rotulo">
+            <button type="button" data-ver="aprobar" aria-pressed="true">Aprobar</button>
+            <button type="button" data-ver="corregir" aria-pressed="false">Corregir</button>
+            <button type="button" data-ver="detener" aria-pressed="false">Detener</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESPALDO ============ -->
+  <section class="respaldo" aria-label="Quién está detrás">
+    <div class="contenedor respaldo__fila">
+      <div class="respaldo__logos">
+        <img src="assets/img/oceanic-logo.png" alt="Oceanic Trade and Investment" width="560" height="319">
+        <img src="assets/img/cscc-logo.png" alt="CSCC, Centro de Servicio de Compras para Colombia" width="360" height="450">
+      </div>
+      <p>Detrás de este portal está Grupo Oceanic. Trabajamos en China desde 2010, con oficinas en Hong Kong, Shanghái, Yiwu y Bogotá. En 2023 el CCPIT nos reconoció como el único Centro de Servicios de Compras para Colombia.</p>
+      <a class="enlace" href="https://www.grupooceanic.com" target="_blank" rel="noopener">Conozca a Grupo Oceanic <svg class="ico" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+    </div>
+  </section>
+
+  <!-- ============ AUDITORÍAS (antes de comprar) ============ -->
+  <section class="seccion" id="servicios">
+    <div class="contenedor">
+      <div class="titular">
+        <p class="antetitulo">Antes de confirmar la orden</p>
+        <h2>Sepa con quién está negociando</h2>
+        <p>Para cuando todavía no le ha pagado al proveedor. Así sabe si es fabricante, comercializadora o intermediario, y si puede cumplir lo que promete.</p>
+      </div>
+
+      <div class="planes">
+
+        <article class="plan">
+          <header class="plan__cabeza">
+            <span class="codigo">DSA</span>
+            <h3>Verificación digital</h3>
+            <p class="plan__oficial">Auditoría Digital de Proveedor</p>
+          </header>
+          <p class="plan__precio"><b>$350</b><span>USD por proveedor</span></p>
+          <p class="plan__resumen">Revisamos al proveedor en los registros oficiales de China, sin visitarlo.</p>
+          <button class="boton boton--borde" type="button" data-pedir="DSA">Pedir verificación digital</button>
+          <ul class="plan__lista">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Perfil de la empresa con licencia comercial, capital registrado, dirección, contactos, marcas y sitios web</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Confirmación de que la empresa está registrada ante el gobierno chino</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Procesos legales en curso contra la empresa</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Revisión en la lista negra nacional y en la de morosidad</li>
+          </ul>
+          <p class="plan__sirve">Le sirve si va a hacer un primer pedido y quiere confirmar que la empresa existe y está limpia.</p>
+        </article>
+
+        <article class="plan plan--destacado">
+          <p class="plan__etiqueta">La más completa</p>
+          <header class="plan__cabeza">
+            <span class="codigo">OSA</span>
+            <h3>Auditoría en fábrica</h3>
+            <p class="plan__oficial">Auditoría Física de Proveedor</p>
+          </header>
+          <p class="plan__precio"><b>$950</b><span>USD por auditoría</span></p>
+          <p class="plan__resumen">Todo lo de la verificación digital, más un día nuestro dentro de las instalaciones del proveedor.</p>
+          <button class="boton boton--primario" type="button" data-pedir="OSA">Pedir auditoría en fábrica</button>
+          <ul class="plan__lista">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Incluye la verificación digital completa</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Confirmamos en sitio si es fabricante, comercializadora o intermediario</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Procesos, maquinaria y capacidad real de producción</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Sistemas de calidad, certificados y licencias</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Experiencia en productos como el suyo</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Cualquier punto especial que usted nos pida revisar</li>
+          </ul>
+          <p class="plan__sirve">Le sirve si el pedido es grande o si piensa trabajar con esa fábrica por varios años.</p>
+        </article>
+
+        <article class="plan">
+          <header class="plan__cabeza">
+            <span class="codigo">CSA</span>
+            <h3>Auditoría social</h3>
+            <p class="plan__oficial">Auditoría Social, norma SA 8000</p>
+          </header>
+          <p class="plan__precio"><b>$950</b><span>USD por auditoría</span></p>
+          <p class="plan__resumen">Confirmamos que la fábrica respeta los derechos de sus trabajadores según estándares internacionales.</p>
+          <button class="boton boton--borde" type="button" data-pedir="CSA">Pedir auditoría social</button>
+          <ul class="plan__lista">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Salud y seguridad en el trabajo</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Trabajo infantil y trabajo forzoso</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Discriminación y prácticas disciplinarias</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Horas de trabajo y remuneración</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Libertad de asociación y sistemas de gestión</li>
+          </ul>
+          <p class="plan__sirve">Le sirve si su marca no puede aparecer en una denuncia por las condiciones de trabajo de un proveedor.</p>
+        </article>
+
+      </div>
+
+      <p class="letra-chica">Precios en dólares y pago por adelantado. Las auditorías con visita tienen este precio en Zhejiang, Jiangsu y Shanghái. En otras provincias se suman viáticos y traslado, y se los confirmamos antes de cobrarle.</p>
+    </div>
+  </section>
+
+  <!-- ============ FRASE ============ -->
+  <section class="frase">
+    <div class="contenedor">
+      <p>Una verificación cuesta 350 dólares. Un anticipo girado a la empresa equivocada es muy difícil de recuperar.</p>
+    </div>
+  </section>
+
+  <!-- ============ INSPECCIONES (con el pedido en marcha) ============ -->
+  <section class="seccion seccion--niebla" id="inspecciones">
+    <div class="contenedor">
+      <div class="titular titular--precio">
+        <div>
+          <p class="antetitulo">Con el pedido en marcha</p>
+          <h2>Un inspector nuestro en la fábrica</h2>
+          <p>Una sola tarifa. Usted elige en qué momento de la producción nos necesita y cuántos días. Un día de inspección es una persona de nuestro equipo trabajando la jornada completa en la fábrica.</p>
+        </div>
+        <p class="tarifa"><b>$700</b><span>USD por inspector<br>y por día</span></p>
+      </div>
+
+      <ol class="momentos">
+
+        <li class="momento">
+          <div class="momento__cuando">
+            <p>Antes de producir</p>
+            <div class="avance" style="--desde:0;--hasta:3" aria-hidden="true"></div>
+          </div>
+          <div class="momento__que">
+            <h3>Inspección previa a la producción <span class="codigo">PPI</span></h3>
+            <p>Confirmamos que la fábrica entendió su orden y que está lista. Revisamos materias primas, componentes clave, muestra aprobada, cronograma, controles de calidad y el personal que va a responder por su pedido.</p>
+          </div>
+          <button class="boton boton--borde boton--chico" type="button" data-pedir="PPI">Pedir</button>
+        </li>
+
+        <li class="momento">
+          <div class="momento__cuando">
+            <p>1 % a 10 % producido</p>
+            <div class="avance" style="--desde:1;--hasta:10" aria-hidden="true"></div>
+          </div>
+          <div class="momento__que">
+            <h3>Inspección de primeros artículos <span class="codigo">FAI</span></h3>
+            <p>Comparamos las primeras unidades con la muestra aprobada y le enviamos una para que usted la evalúe. Lo que salga distinto se corrige desde el inicio y no cuando ya está todo fabricado.</p>
+          </div>
+          <button class="boton boton--borde boton--chico" type="button" data-pedir="FAI">Pedir</button>
+        </li>
+
+        <li class="momento">
+          <div class="momento__cuando">
+            <p>Del 10 % en adelante</p>
+            <div class="avance" style="--desde:10;--hasta:80" aria-hidden="true"></div>
+          </div>
+          <div class="momento__que">
+            <h3>Inspección durante la producción <span class="codigo">DPI</span></h3>
+            <p>Revisamos operarios, materias primas, líneas y procesos, las veces que haga falta. Encontrar una falla a tiempo deja margen para corregir o reprocesar, y le ahorra costos y retrasos.</p>
+          </div>
+          <button class="boton boton--borde boton--chico" type="button" data-pedir="DPI">Pedir</button>
+        </li>
+
+        <li class="momento">
+          <div class="momento__cuando">
+            <p>Entre el inicio y el embarque</p>
+            <div class="avance" style="--desde:10;--hasta:80" aria-hidden="true"></div>
+          </div>
+          <div class="momento__que">
+            <h3>Monitoreo de la producción <span class="codigo">PM</span></h3>
+            <p>Nos quedamos en la línea junto al fabricante los días que usted defina, para corregir cualquier problema en el momento. Es muy útil después de una inspección que no pasó.</p>
+          </div>
+          <button class="boton boton--borde boton--chico" type="button" data-pedir="PM">Pedir</button>
+        </li>
+
+        <li class="momento">
+          <div class="momento__cuando">
+            <p>80 % terminado y empacado</p>
+            <div class="avance" style="--desde:80;--hasta:96" aria-hidden="true"></div>
+          </div>
+          <div class="momento__que">
+            <h3>Inspección pre-embarque <span class="codigo">PSI</span></h3>
+            <p>Muestreo aleatorio con nivel AQL. Revisamos acabados, funcionamiento, especificaciones, cantidades, empaque y etiquetas. Si el producto no cumple, usted puede detener el embarque y exigir la corrección antes de que la mercancía salga de China.</p>
+            <p class="momento__detalle">Se cobra por inspector, por día y por contenedor.</p>
+          </div>
+          <button class="boton boton--borde boton--chico" type="button" data-pedir="PSI">Pedir</button>
+        </li>
+
+        <li class="momento">
+          <div class="momento__cuando">
+            <p>El día del cargue</p>
+            <div class="avance" style="--desde:96;--hasta:100" aria-hidden="true"></div>
+          </div>
+          <div class="momento__que">
+            <h3>Supervisión de carga de contenedor <span class="codigo">CLS</span></h3>
+            <p>Revisamos el estado del contenedor, contamos las cajas contra la lista de empaque y la orden de compra, y vigilamos que la carga quede bien acomodada para el viaje.</p>
+            <p class="momento__detalle">Se cobra por inspector, por día y por contenedor. No reemplaza una inspección de calidad.</p>
+          </div>
+          <button class="boton boton--borde boton--chico" type="button" data-pedir="CLS">Pedir</button>
+        </li>
+
+      </ol>
+
+      <div class="extra">
+        <div>
+          <h3>Pruebas de laboratorio <span class="codigo">LT</span></h3>
+          <p>Coordinamos pruebas y certificaciones con laboratorios aliados, según lo que exija su producto o el país a donde va. El valor depende del laboratorio, por eso este sí se cotiza.</p>
+        </div>
+        <button class="boton boton--borde boton--chico" type="button" data-pedir="LT">Pedir cotización</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ QUÉ RECIBE ============ -->
+  <section class="seccion" id="reporte-final">
+    <div class="contenedor">
+      <div class="titular">
+        <p class="antetitulo">Lo que usted recibe</p>
+        <h2>Usted decide con información real</h2>
+        <p>Cada servicio termina en un reporte con fotografías, hallazgos y una recomendación clara. Son tres posibles.</p>
+      </div>
+      <div class="veredictos">
+        <div class="veredicto veredicto--aprobar">
+          <span class="sello sello--fijo">Aprobar</span>
+          <p>Todo está como usted lo pidió. Siga adelante con tranquilidad.</p>
+        </div>
+        <div class="veredicto veredicto--corregir">
+          <span class="sello sello--fijo">Corregir</span>
+          <p>Hay fallas que el proveedor puede arreglar. Le decimos cuáles son y qué debe exigir.</p>
+        </div>
+        <div class="veredicto veredicto--detener">
+          <span class="sello sello--fijo">Detener</span>
+          <p>El riesgo es alto. Es mejor frenar antes de girar o antes de embarcar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CÓMO FUNCIONA ============ -->
+  <section class="seccion seccion--niebla" id="como-funciona">
+    <div class="contenedor">
+      <div class="titular">
+        <p class="antetitulo">Cómo funciona</p>
+        <h2>Cuatro pasos y no hay que llamar a nadie</h2>
+      </div>
+      <ol class="pasos">
+        <li>
+          <h3>Elige el servicio</h3>
+          <p>Los precios están en esta página. No tiene que pedir cotización ni esperar a que alguien le responda.</p>
+        </li>
+        <li>
+          <h3>Nos dice a quién revisar</h3>
+          <p>Un formulario corto con el nombre del proveedor, la ciudad de la fábrica y el producto que va a comprar.</p>
+        </li>
+        <li>
+          <h3>Paga en línea</h3>
+          <p>El pago es por adelantado. <mark class="pc" title="Dato por confirmar">Con tarjeta, y queda confirmado en el momento.</mark></p>
+        </li>
+        <li>
+          <h3>Recibe su reporte</h3>
+          <p>Le llega por correo con fotos, hallazgos y nuestra recomendación. <mark class="pc" title="Dato por confirmar">La verificación digital tarda X días hábiles.</mark></p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ COBERTURA ============ -->
+  <section class="seccion" id="cobertura">
+    <div class="contenedor cobertura">
+      <div class="titular">
+        <p class="antetitulo">Cobertura</p>
+        <h2>Dónde trabajamos</h2>
+        <p>Salimos desde Yiwu y cubrimos las principales zonas de manufactura del este de China. Dentro de esta zona el precio es el publicado, sin sumas.</p>
+      </div>
+      <div class="cobertura__zona">
+        <ul class="zonas">
+          <li><b>Zhejiang</b><span lang="zh">浙江</span></li>
+          <li><b>Jiangsu</b><span lang="zh">江苏</span></li>
+          <li><b>Shanghái</b><span lang="zh">上海</span></li>
+        </ul>
+        <p>Si su fábrica queda en otra provincia también vamos. En ese caso a la tarifa se le suman los viáticos y el traslado, que le detallamos en un reporte aparte.</p>
+        <p><mark class="pc" title="Dato por confirmar">La verificación digital se hace desde los registros oficiales, así que aplica para proveedores de cualquier ciudad de China.</mark></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TABLA DE PRECIOS ============ -->
+  <section class="seccion seccion--niebla" id="precios">
+    <div class="contenedor">
+      <div class="titular">
+        <p class="antetitulo">Resumen</p>
+        <h2>Todos los precios en una sola tabla</h2>
+      </div>
+      <div class="tabla-envoltura">
+        <table class="tabla">
+          <thead>
+            <tr><th scope="col">Código</th><th scope="col">Servicio</th><th scope="col">Cuándo se hace</th><th scope="col" class="tabla__precio">Tarifa en USD</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="codigo">DSA</span></td><td>Verificación digital de proveedor</td><td>Antes de confirmar la orden</td><td class="tabla__precio"><b>$350</b> por proveedor</td></tr>
+            <tr><td><span class="codigo">OSA</span></td><td>Auditoría en fábrica, incluye la digital</td><td>Antes de confirmar la orden</td><td class="tabla__precio"><b>$950</b> por auditoría</td></tr>
+            <tr><td><span class="codigo">CSA</span></td><td>Auditoría social</td><td>Antes de confirmar la orden</td><td class="tabla__precio"><b>$950</b> por auditoría</td></tr>
+            <tr><td><span class="codigo">PPI</span></td><td>Inspección previa a la producción</td><td>Justo antes de producir en masa</td><td class="tabla__precio"><b>$700</b> por inspector y día</td></tr>
+            <tr><td><span class="codigo">FAI</span></td><td>Inspección de primeros artículos</td><td>Con 1 % a 10 % producido</td><td class="tabla__precio"><b>$700</b> por inspector y día</td></tr>
+            <tr><td><span class="codigo">DPI</span></td><td>Inspección durante la producción</td><td>Del 10 % en adelante</td><td class="tabla__precio"><b>$700</b> por inspector y día</td></tr>
+            <tr><td><span class="codigo">PM</span></td><td>Monitoreo de la producción</td><td>Entre el inicio y el embarque</td><td class="tabla__precio"><b>$700</b> por inspector y día</td></tr>
+            <tr><td><span class="codigo">PSI</span></td><td>Inspección pre-embarque</td><td>Con 80 % terminado y empacado</td><td class="tabla__precio"><b>$700</b> por inspector, día y contenedor</td></tr>
+            <tr><td><span class="codigo">CLS</span></td><td>Supervisión de carga de contenedor</td><td>El día del cargue</td><td class="tabla__precio"><b>$700</b> por inspector, día y contenedor</td></tr>
+            <tr><td><span class="codigo">LT</span></td><td>Pruebas de laboratorio</td><td>Cuando su producto o su mercado lo exijan</td><td class="tabla__precio">A cotizar</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="letra-chica">Precios en dólares estadounidenses. Se requiere pago por adelantado. Tarifas válidas en Zhejiang, Jiangsu y Shanghái. Fuera de esa zona se suman viáticos y gastos de traslado.</p>
+    </div>
+  </section>
+
+  <!-- ============ PREGUNTAS ============ -->
+  <section class="seccion" id="preguntas">
+    <div class="contenedor preguntas">
+      <div class="titular">
+        <p class="antetitulo">Preguntas</p>
+        <h2>Lo que casi todos nos preguntan</h2>
+        <p>Si después de leer esto le queda una duda, escríbanos a <a href="mailto:contacto@grupooceanic.com">contacto@grupooceanic.com</a>.</p>
+      </div>
+      <div class="preguntas__lista">
+        <details>
+          <summary>¿Cuál es la diferencia entre la verificación digital y la auditoría en fábrica?</summary>
+          <p>La verificación digital se hace desde los registros oficiales de China, sin visitar al proveedor. Le dice si la empresa existe, si está al día y si tiene demandas o deudas reportadas. La auditoría en fábrica incluye todo eso y además vamos un día a las instalaciones para ver con nuestros propios ojos si de verdad fabrican, con qué máquinas y con cuánta capacidad.</p>
+        </details>
+        <details>
+          <summary>¿Qué necesito para pedir una verificación?</summary>
+          <p><mark class="pc" title="Dato por confirmar">El nombre del proveedor tal como aparece en la cotización, en la factura proforma o en su página de Alibaba. Si lo tiene en chino, mejor. Con eso y el producto que va a comprar podemos empezar.</mark></p>
+        </details>
+        <details>
+          <summary>¿Cuánto se demora el reporte?</summary>
+          <p><mark class="pc" title="Dato por confirmar">La verificación digital llega X días hábiles después del pago. Las auditorías e inspecciones con visita se programan con la fábrica, y el reporte llega X días hábiles después de la visita.</mark></p>
+        </details>
+        <details>
+          <summary>¿En qué idioma llega el reporte?</summary>
+          <p><mark class="pc" title="Dato por confirmar">En español, con las fotos y los documentos originales en chino cuando aplica.</mark></p>
+        </details>
+        <details>
+          <summary>¿Cuántos días de inspección necesito?</summary>
+          <p>Depende de cuántas referencias y cuántas unidades tenga su pedido. <mark class="pc" title="Dato por confirmar">Para un pedido de hasta X referencias, un día suele ser suficiente.</mark> Si su pedido es más grande, en el formulario puede sumar días y el total se actualiza solo.</p>
+        </details>
+        <details>
+          <summary>¿Qué pasa si mi fábrica no queda en Zhejiang, Jiangsu ni Shanghái?</summary>
+          <p>También vamos. A la tarifa se le suman los viáticos y los gastos de traslado, que le detallamos en un reporte aparte. Se lo confirmamos por escrito antes de cobrarle.</p>
+        </details>
+        <details>
+          <summary>¿Cómo se paga?</summary>
+          <p>En dólares y por adelantado. <mark class="pc" title="Dato por confirmar">Puede pagar en línea con tarjeta y el pedido queda confirmado de inmediato.</mark></p>
+        </details>
+        <details>
+          <summary>¿Y si el reporte dice que el proveedor no pasa?</summary>
+          <p>Para eso sirve. Usted recibe los hallazgos con fotos y nuestra recomendación, y decide si aprueba, pide correcciones o detiene la compra. En una inspección pre-embarque, por ejemplo, puede frenar el despacho y exigirle al proveedor que corrija antes de que la mercancía salga de China.</p>
+        </details>
+        <details>
+          <summary>¿La supervisión de cargue reemplaza la inspección de calidad?</summary>
+          <p>No. En el cargue revisamos el contenedor, contamos las cajas y vigilamos que la mercancía quede bien acomodada. Para revisar defectos y especificaciones hay que combinarla con una inspección pre-embarque o con una durante la producción.</p>
+        </details>
+        <details>
+          <summary>¿Quién hace el trabajo?</summary>
+          <p>Nuestro propio equipo en China, que trabaja en mandarín, inglés y español. Somos Oceanic Trade &amp; Investment, estamos en China desde 2010 y nuestra base de operaciones es Yiwu.</p>
+        </details>
+        <details>
+          <summary>¿Puedo cancelar un servicio que ya pagué?</summary>
+          <p><mark class="pc" title="Dato por confirmar">Si todavía no hemos empezado el trabajo, puede cancelar y le devolvemos el pago. Cuando la visita ya está programada con la fábrica aplican otras condiciones.</mark></p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ OTROS SERVICIOS ============ -->
+  <section class="otros" id="otros">
+    <div class="contenedor">
+      <div class="titular">
+        <p class="antetitulo">Otros servicios</p>
+        <h2>¿Necesita algo distinto?</h2>
+        <p>Estos dos se cotizan aparte porque cada caso es diferente. Nos cuenta qué necesita y le respondemos por correo con el valor.</p>
+      </div>
+      <div class="otros__tarjetas">
+        <article class="otro">
+          <h3>Cotización de productos e insumos</h3>
+          <p><mark class="pc" title="Dato por confirmar">Buscamos en China el producto o el insumo que usted necesita, comparamos proveedores y le entregamos una cotización clara.</mark></p>
+          <div class="otro__pie">
+            <span class="otro__precio">A cotizar</span>
+            <button class="boton boton--primario boton--chico" type="button" data-pedir="COT">Pedir cotización</button>
+          </div>
+        </article>
+        <article class="otro">
+          <h3>Creación de marca y empaque</h3>
+          <p><mark class="pc" title="Dato por confirmar">Desarrollamos su marca con fábricas en China, desde el diseño del empaque hasta la producción.</mark></p>
+          <div class="otro__pie">
+            <span class="otro__precio">A cotizar</span>
+            <button class="boton boton--primario boton--chico" type="button" data-pedir="MARCA">Contarnos su proyecto</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <div class="contenedor pie__rejilla">
+    <div>
+      <a class="marca" href="#inicio">
+        <svg class="marca__sello" aria-hidden="true"><use href="#i-sello"/></svg>
+        <span class="marca__texto">Auditorías en China<small>un servicio de Grupo Oceanic</small></span>
+      </a>
+      <p class="pie__texto">Este portal es operado por Oceanic Trade &amp; Investment Co., Ltd. Si quiere conocer todo lo que hace el grupo, visite <a href="https://www.grupooceanic.com" target="_blank" rel="noopener">grupooceanic.com</a>.</p>
+    </div>
+    <div>
+      <p class="pie__rotulo">Contacto</p>
+      <p><a href="mailto:contacto@grupooceanic.com">contacto@grupooceanic.com</a></p>
+      <p>+86 188 5828 3272</p>
+      <p>Suite 3012, Magnificent Building, 699 Chengbei Rd, Yiwu, China</p>
+    </div>
+    <div>
+      <p class="pie__rotulo">Letra legal</p>
+      <p><mark class="pc" title="Dato por confirmar"><a href="#">Términos del servicio</a></mark></p>
+      <p><mark class="pc" title="Dato por confirmar"><a href="#">Tratamiento de datos personales</a></mark></p>
+    </div>
+  </div>
+  <div class="contenedor pie__final">
+    <p>© 2026 Oceanic Trade &amp; Investment Co., Ltd.</p>
+  </div>
+</footer>
+
+<!-- ============ PEDIDO (ventana) ============ -->
+<dialog class="pedido" id="pedido" aria-labelledby="pedido-titulo">
+  <form class="pedido__forma" id="pedido-forma" novalidate>
+    <header class="pedido__cabeza">
+      <div>
+        <p class="antetitulo" id="pedido-ante">Su pedido</p>
+        <h2 id="pedido-titulo">Verificación digital</h2>
+      </div>
+      <button class="pedido__cerrar" type="button" id="pedido-cerrar" aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-equis"/></svg></button>
+    </header>
+
+    <div class="pedido__cuerpo" id="pedido-cuerpo">
+
+      <div class="resumen" id="resumen">
+        <div class="resumen__linea">
+          <span id="resumen-tarifa">$350 USD por proveedor</span>
+          <div class="contador" id="contador">
+            <span id="contador-rotulo">Proveedores</span>
+            <button type="button" id="menos" aria-label="Quitar uno">-</button>
+            <output id="cantidad" aria-live="polite">1</output>
+            <button type="button" id="mas" aria-label="Sumar uno">+</button>
+          </div>
+        </div>
+        <div class="resumen__total">
+          <span>Total</span>
+          <b id="total">$350 USD</b>
+        </div>
+        <p class="resumen__nota" id="resumen-nota" hidden></p>
+      </div>
+
+      <fieldset>
+        <legend id="leyenda-proveedor">El proveedor</legend>
+        <label class="campo campo--ancho" id="campo-proveedor"><span>Nombre del proveedor</span>
+          <input type="text" name="proveedor" placeholder="Como aparece en la cotización o en Alibaba" required>
+        </label>
+        <label class="campo campo--ancho" id="campo-enlace"><span>Página o enlace del proveedor <i>opcional</i></span>
+          <input type="url" name="enlace" placeholder="https://">
+        </label>
+        <label class="campo" id="campo-zona"><span>Dónde queda la fábrica</span>
+          <select name="zona" id="zona">
+            <option value="zhejiang">Zhejiang</option>
+            <option value="jiangsu">Jiangsu</option>
+            <option value="shanghai">Shanghái</option>
+            <option value="otra">Otra provincia</option>
+            <option value="nose">Todavía no lo sé</option>
+          </select>
+        </label>
+        <label class="campo" id="campo-producto"><span>Producto que va a comprar</span>
+          <input type="text" name="producto" placeholder="Por ejemplo, luminarias LED" required>
+        </label>
+        <label class="campo campo--ancho" id="campo-detalle" hidden><span>Cuéntenos qué necesita</span>
+          <textarea name="detalle" rows="3" placeholder="Cantidades, medidas, para cuándo lo necesita"></textarea>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Sus datos</legend>
+        <label class="campo"><span>Su nombre</span>
+          <input type="text" name="nombre" autocomplete="name" required>
+        </label>
+        <label class="campo"><span>Empresa</span>
+          <input type="text" name="empresa" autocomplete="organization">
+        </label>
+        <label class="campo"><span>Correo</span>
+          <input type="email" name="correo" autocomplete="email" required>
+        </label>
+        <label class="campo"><span>WhatsApp</span>
+          <input type="tel" name="whatsapp" autocomplete="tel" placeholder="+57">
+        </label>
+        <label class="campo campo--ancho"><span>Cómo llegó a este portal</span>
+          <select name="origen">
+            <option>Cámara Colombo China</option>
+            <option>Grupo Oceanic</option>
+            <option>Me lo recomendaron</option>
+            <option>Otro</option>
+          </select>
+        </label>
+      </fieldset>
+
+      <label class="acepto">
+        <input type="checkbox" name="acepto" required>
+        <span>Acepto los términos del servicio y el tratamiento de mis datos.</span>
+      </label>
+      <p class="pedido__error" id="pedido-error" role="alert" hidden></p>
+    </div>
+
+    <div class="pedido__listo" id="pedido-listo" hidden>
+      <svg class="marca__sello" aria-hidden="true"><use href="#i-sello"/></svg>
+      <h3>Hasta aquí llega el prototipo</h3>
+      <p id="pedido-listo-texto">En el portal real, este botón abre la pasarela de pago y el pedido le llega a nuestro equipo con todos los datos. En esta versión no se envió ni se cobró nada.</p>
+      <button class="boton boton--borde" type="button" id="pedido-volver">Volver al portal</button>
+    </div>
+
+    <footer class="pedido__pie" id="pedido-pie">
+      <p id="pedido-seguro">Pago seguro en la pasarela. Este portal nunca ve ni guarda los datos de su tarjeta.</p>
+      <button class="boton boton--primario" type="submit" id="pedido-pagar">Pagar $350 USD</button>
+    </footer>
+  </form>
+</dialog>
+
+<!-- Barra del prototipo (se retira al publicar) -->
+<aside class="proto" id="proto" aria-label="Aviso de prototipo">
+  <span>Prototipo interno. Lo resaltado en amarillo está por confirmar.</span>
+  <button type="button" id="proto-marcas" aria-pressed="false">Ocultar marcas</button>
+</aside>
+
+<script src="assets/js/portal.js"></script>
+</body>
+</html>
