@@ -221,6 +221,9 @@ h3 { font-family: var(--f-titulo); font-weight: 500; font-size: 1.45rem; line-he
 .abono { display: inline-block; margin-top: 14px; padding: 5px 12px; border-radius: 999px; background: var(--azul-suave); color: var(--azul-oscuro); font-size: 0.88rem; font-weight: 600; }
 .plan__reglas { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; padding-top: 28px; border-top: 1px solid var(--linea); }
 .plan__reglas p { margin-top: 8px; font-size: 0.95rem; color: var(--tinta-2); }
+.plan__cierre { grid-column: 1 / -1; background: var(--azul-suave); border-radius: 14px; padding: 22px 26px; }
+.plan__cierre h4 { color: var(--azul-oscuro); }
+.plan__cierre p { margin-top: 8px; color: var(--tinta); max-width: 92ch; }
 
 /* ---------- Frase ---------- */
 .frase { background: var(--tinta); color: #fff; padding: 72px 0; }

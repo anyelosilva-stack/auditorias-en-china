@@ -80,14 +80,14 @@
   });
 
   /* ---------- 2. Catalogo ----------
-     Precios no redondos por decision del dueno (2026-12-11): 359, 948 y 689.
+     Precios no redondos por decision del dueno (2026-12-11): cotizacion 348, verificacion digital 359, auditorias 948 e inspecciones 689.
      El brochure oficial 2026 dice 350, 950 y 700.
      Cotizacion por categoria (abonable), marca propia (desde 5,000) y exportacion (desde 10,000): dichos por el dueno. */
   var DIA = 'por inspector y por día';
   var CONT = 'por inspector, por día y por contenedor';
   var SERVICIOS = {
     COT: {
-      nombre: 'Cotización de productos e insumos', precio: 359, unidad: 'por categoría de producto', contador: 'Categorías',
+      nombre: 'Cotización de productos e insumos', precio: 348, unidad: 'por categoría de producto', contador: 'Categorías',
       sinProveedor: true, archivos: true, abono: true, leyenda: 'Lo que necesita',
       producto: 'Producto que necesita cotizar', detalle: 'Cuéntenos el detalle', enlace: 'Enlace de algo parecido que haya visto'
     },
