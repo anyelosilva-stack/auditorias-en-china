@@ -1,8 +1,11 @@
 /* Auditorias en China, prototipo.
    Este archivo NO envia datos a ningun lado ni cobra nada: solo mueve la pantalla.
+   Los archivos que la persona elige se quedan en su propio equipo.
    Cuando el portal sea real, el pago lo hace la pasarela en su propia pagina. */
 (function () {
   'use strict';
+
+  var el = function (id) { return document.getElementById(id); };
 
   /* ---------- 1. Reporte de ejemplo: los tres resultados ---------- */
   var RESULTADOS = {
@@ -39,10 +42,10 @@
   };
   var ICONOS = { ok: ['i-check', 'Bien'], ojo: ['i-alerta', 'Para revisar'], mal: ['i-equis', 'Mal'] };
 
-  var reporte = document.getElementById('reporte');
-  var filas = document.getElementById('reporte-filas');
-  var frase = document.getElementById('reporte-frase');
-  var sello = document.getElementById('reporte-sello');
+  var reporte = el('reporte');
+  var filas = el('reporte-filas');
+  var frase = el('reporte-frase');
+  var sello = el('reporte-sello');
   var botonesVer = document.querySelectorAll('[data-ver]');
 
   function mostrarResultado(clave) {
@@ -76,11 +79,18 @@
     b.addEventListener('click', function () { mostrarResultado(b.dataset.ver); });
   });
 
-  /* ---------- 2. Catalogo (precios de la presentacion oficial 2026) ---------- */
+  /* ---------- 2. Catalogo ----------
+     Auditorias e inspecciones: precios del brochure oficial 2026.
+     Cotizacion (350 por categoria, abonable) y exportacion (desde 10,000): dichos por el dueno el 2026-12-11. */
   var DIA = 'por inspector y por día';
   var CONT = 'por inspector, por día y por contenedor';
   var SERVICIOS = {
-    DSA: { nombre: 'Verificación digital', precio: 350, unidad: 'por proveedor', contador: 'Proveedores', visita: false },
+    COT: {
+      nombre: 'Cotización de productos e insumos', precio: 350, unidad: 'por categoría de producto', contador: 'Categorías',
+      sinProveedor: true, archivos: true, abono: true, leyenda: 'Lo que necesita',
+      producto: 'Producto que necesita cotizar', detalle: 'Cuéntenos el detalle', enlace: 'Enlace de algo parecido que haya visto'
+    },
+    DSA: { nombre: 'Verificación digital', precio: 350, unidad: 'por proveedor', contador: 'Proveedores' },
     OSA: { nombre: 'Auditoría en fábrica', precio: 950, unidad: 'por auditoría', contador: 'Fábricas', visita: true },
     CSA: { nombre: 'Auditoría social', precio: 950, unidad: 'por auditoría', contador: 'Fábricas', visita: true },
     PPI: { nombre: 'Inspección previa a la producción', precio: 700, unidad: DIA, contador: 'Días', visita: true },
@@ -89,14 +99,21 @@
     PM: { nombre: 'Monitoreo de la producción', precio: 700, unidad: DIA, contador: 'Días', visita: true },
     PSI: { nombre: 'Inspección pre-embarque', precio: 700, unidad: CONT, contador: 'Contenedores', visita: true },
     CLS: { nombre: 'Supervisión de carga de contenedor', precio: 700, unidad: CONT, contador: 'Contenedores', visita: true },
-    LT: { nombre: 'Pruebas de laboratorio', precio: null, visita: false },
-    COT: { nombre: 'Cotización de productos e insumos', precio: null, visita: false, sinProveedor: true },
-    MARCA: { nombre: 'Creación de marca y empaque', precio: null, visita: false, sinProveedor: true }
+    LT: { nombre: 'Pruebas de laboratorio', precio: null },
+    MARCA: {
+      nombre: 'Creación de marca propia', precio: null, llamada: true, tarifa: 'Se define según su proyecto y su presupuesto',
+      sinProveedor: true, archivos: true, presupuesto: true, leyenda: 'Su proyecto',
+      producto: 'Producto o tipo de marca', detalle: 'Cuéntenos su proyecto'
+    },
+    EXPO: {
+      nombre: 'Asesoría para exportar a China', precio: null, llamada: true, tarifa: 'Inversión mínima en nuestros servicios desde $10,000 USD',
+      sinProveedor: true, archivos: true, presupuesto: true, leyenda: 'Su proyecto',
+      producto: 'Producto que quiere exportar', detalle: 'Cuéntenos su proyecto'
+    }
   };
 
-  var ventana = document.getElementById('pedido');
-  var forma = document.getElementById('pedido-forma');
-  var el = function (id) { return document.getElementById(id); };
+  var ventana = el('pedido');
+  var forma = el('pedido-forma');
   var actual = null;
   var cantidad = 1;
 
@@ -105,27 +122,42 @@
   function pintarPedido() {
     var s = SERVICIOS[actual];
     var zona = el('zona').value;
-    var fuera = s.visita && (zona === 'otra' || zona === 'nose');
-    var cotiza = s.precio === null;
-
-    el('pedido-ante').textContent = cotiza ? 'Su solicitud' : 'Su pedido';
-    el('pedido-titulo').textContent = s.nombre;
-    el('campo-zona').hidden = !s.visita;
+    var fuera = !!s.visita && (zona === 'otra' || zona === 'nose');
+    var sinPrecio = s.precio === null;
     var sinProv = !!s.sinProveedor;
-    el('leyenda-proveedor').textContent = sinProv ? 'Su proyecto' : 'El proveedor';
-    el('campo-proveedor').hidden = sinProv;
-    el('campo-enlace').hidden = sinProv;
-    el('campo-detalle').hidden = !sinProv;
-    forma.proveedor.required = !sinProv;
-    el('campo-producto').classList.toggle('campo--ancho', sinProv);
-    el('contador').hidden = cotiza;
 
-    if (cotiza) {
-      el('resumen-tarifa').textContent = 'Este servicio se cotiza según su caso';
+    el('pedido-ante').textContent = sinPrecio ? 'Su solicitud' : 'Su pedido';
+    el('pedido-titulo').textContent = s.nombre;
+
+    /* Campos que cambian segun el servicio */
+    el('leyenda-proveedor').textContent = s.leyenda || 'El proveedor';
+    el('campo-proveedor').hidden = sinProv;
+    forma.proveedor.required = !sinProv;
+    el('campo-zona').hidden = !s.visita;
+    el('campo-enlace').hidden = !!s.llamada;
+    el('rotulo-enlace').textContent = s.enlace || 'Página o enlace del proveedor';
+    el('rotulo-producto').textContent = s.producto || 'Producto que va a comprar';
+    el('campo-producto').classList.toggle('campo--ancho', sinProv);
+    el('campo-detalle').hidden = !sinProv;
+    el('rotulo-detalle').textContent = s.detalle || 'Cuéntenos el detalle';
+    forma.detalle.required = !!s.llamada;
+    el('campo-archivos').hidden = !s.archivos;
+    el('campo-presupuesto').hidden = !s.presupuesto;
+    forma.presupuesto.required = !!s.presupuesto;
+
+    /* Resumen */
+    el('contador').hidden = sinPrecio;
+    el('resumen-total').hidden = !!s.llamada;
+    el('resumen-abono').hidden = !s.abono;
+    el('resumen-nota').hidden = !fuera;
+
+    if (sinPrecio) {
+      el('resumen-tarifa').textContent = s.tarifa || 'Este servicio se cotiza según su caso';
       el('total').textContent = 'A cotizar';
-      el('resumen-nota').hidden = true;
-      el('pedido-pagar').textContent = 'Enviar solicitud';
-      el('pedido-seguro').textContent = 'Le respondemos por correo con el valor. No se cobra nada todavía.';
+      el('pedido-pagar').textContent = s.llamada ? 'Pedir una llamada' : 'Enviar solicitud';
+      el('pedido-seguro').textContent = s.llamada
+        ? 'Le escribimos para agendar la llamada. No se cobra nada todavía.'
+        : 'Le respondemos por correo con el valor. No se cobra nada todavía.';
       return;
     }
 
@@ -134,7 +166,6 @@
     el('cantidad').textContent = cantidad;
     el('total').textContent = dinero(s.precio * cantidad);
 
-    el('resumen-nota').hidden = !fuera;
     if (fuera) {
       el('resumen-nota').textContent = 'Fuera de Zhejiang, Jiangsu y Shanghái se suman viáticos y traslado. Le confirmamos ese valor por escrito antes de cobrarle.';
       el('pedido-pagar').textContent = 'Enviar solicitud';
@@ -145,11 +176,46 @@
     }
   }
 
+  /* ---------- 3. Fotos, videos y archivos (en el prototipo no salen del equipo) ---------- */
+  var archivos = [];
+  var entradaArchivos = el('archivos');
+  var listaArchivos = el('subidos');
+
+  function peso(bytes) {
+    if (bytes < 1048576) return Math.max(1, Math.round(bytes / 1024)) + ' KB';
+    return (bytes / 1048576).toFixed(1) + ' MB';
+  }
+  function pintarArchivos() {
+    listaArchivos.textContent = '';
+    archivos.forEach(function (a, i) {
+      var li = document.createElement('li');
+      var nombre = document.createElement('span');
+      nombre.textContent = a.name; /* textContent: el nombre nunca se interpreta como codigo */
+      var tam = document.createElement('small');
+      tam.textContent = peso(a.size);
+      var quitar = document.createElement('button');
+      quitar.type = 'button';
+      quitar.textContent = 'Quitar';
+      quitar.setAttribute('aria-label', 'Quitar ' + a.name);
+      quitar.addEventListener('click', function () { archivos.splice(i, 1); pintarArchivos(); });
+      li.appendChild(nombre); li.appendChild(tam); li.appendChild(quitar);
+      listaArchivos.appendChild(li);
+    });
+  }
+  entradaArchivos.addEventListener('change', function () {
+    Array.prototype.forEach.call(entradaArchivos.files, function (a) { archivos.push(a); });
+    entradaArchivos.value = ''; /* permite volver a elegir y sumar mas */
+    pintarArchivos();
+  });
+
+  /* ---------- 4. Abrir, calcular y cerrar el pedido ---------- */
   function abrirPedido(codigo) {
     if (!SERVICIOS[codigo]) return;
     actual = codigo;
     cantidad = 1;
+    archivos = [];
     forma.reset();
+    pintarArchivos();
     el('pedido-error').hidden = true;
     el('pedido-cuerpo').hidden = false;
     el('pedido-pie').hidden = false;
@@ -177,16 +243,23 @@
       falta.focus();
       return;
     }
+    var s = SERVICIOS[actual];
     var pagaYa = el('pedido-pagar').textContent.indexOf('Pagar') === 0;
-    el('pedido-listo-texto').textContent = pagaYa
-      ? 'En el portal real, este botón abre la pasarela de pago y el pedido le llega a nuestro equipo con todos los datos. En esta versión no se envió ni se cobró nada.'
-      : 'En el portal real, la solicitud le llega a nuestro equipo y usted recibe por correo el valor confirmado con su enlace de pago. En esta versión no se envió nada.';
+    var texto;
+    if (pagaYa) {
+      texto = 'En el portal real, este botón abre la pasarela de pago y el pedido le llega a nuestro equipo con todos los datos y archivos. En esta versión no se envió ni se cobró nada.';
+    } else if (s.llamada) {
+      texto = 'En el portal real, su solicitud le llega a nuestro equipo y le escribimos para agendar la llamada. En esta versión no se envió nada.';
+    } else {
+      texto = 'En el portal real, la solicitud le llega a nuestro equipo y usted recibe por correo el valor confirmado con su enlace de pago. En esta versión no se envió nada.';
+    }
+    el('pedido-listo-texto').textContent = texto;
     el('pedido-cuerpo').hidden = true;
     el('pedido-pie').hidden = true;
     el('pedido-listo').hidden = false;
   });
 
-  /* ---------- 3. Marcas "por confirmar" del prototipo ---------- */
+  /* ---------- 5. Marcas "por confirmar" del prototipo ---------- */
   var botonMarcas = el('proto-marcas');
   botonMarcas.addEventListener('click', function () {
     var ocultas = document.body.classList.toggle('sin-marcas');
