@@ -224,7 +224,7 @@ h3 { font-family: var(--f-titulo); font-weight: 500; font-size: 1.45rem; line-he
 
 /* ---------- Frase ---------- */
 .frase { background: var(--tinta); color: #fff; padding: 72px 0; }
-.frase p { font-family: var(--f-titulo); font-size: clamp(1.5rem, 3vw, 2.3rem); line-height: 1.22; letter-spacing: -0.015em; max-width: 36ch; text-wrap: balance; }
+.frase p { font-family: var(--f-titulo); font-size: clamp(1.5rem, 3vw, 2.3rem); line-height: 1.22; letter-spacing: -0.015em; max-width: 26ch; text-wrap: balance; }
 
 /* ---------- Inspecciones ---------- */
 .tarifa { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--papel); border: 1px solid var(--linea); border-radius: 16px; }

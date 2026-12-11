@@ -80,28 +80,29 @@
   });
 
   /* ---------- 2. Catalogo ----------
-     Auditorias e inspecciones: precios del brochure oficial 2026.
-     Cotizacion (350 por categoria, abonable) y exportacion (desde 10,000): dichos por el dueno el 2026-12-11. */
+     Precios no redondos por decision del dueno (2026-12-11): 359, 948 y 689.
+     El brochure oficial 2026 dice 350, 950 y 700.
+     Cotizacion por categoria (abonable), marca propia (desde 5,000) y exportacion (desde 10,000): dichos por el dueno. */
   var DIA = 'por inspector y por día';
   var CONT = 'por inspector, por día y por contenedor';
   var SERVICIOS = {
     COT: {
-      nombre: 'Cotización de productos e insumos', precio: 350, unidad: 'por categoría de producto', contador: 'Categorías',
+      nombre: 'Cotización de productos e insumos', precio: 359, unidad: 'por categoría de producto', contador: 'Categorías',
       sinProveedor: true, archivos: true, abono: true, leyenda: 'Lo que necesita',
       producto: 'Producto que necesita cotizar', detalle: 'Cuéntenos el detalle', enlace: 'Enlace de algo parecido que haya visto'
     },
-    DSA: { nombre: 'Verificación digital', precio: 350, unidad: 'por proveedor', contador: 'Proveedores' },
-    OSA: { nombre: 'Auditoría en fábrica', precio: 950, unidad: 'por auditoría', contador: 'Fábricas', visita: true },
-    CSA: { nombre: 'Auditoría social', precio: 950, unidad: 'por auditoría', contador: 'Fábricas', visita: true },
-    PPI: { nombre: 'Inspección previa a la producción', precio: 700, unidad: DIA, contador: 'Días', visita: true },
-    FAI: { nombre: 'Inspección de primeros artículos', precio: 700, unidad: DIA, contador: 'Días', visita: true },
-    DPI: { nombre: 'Inspección durante la producción', precio: 700, unidad: DIA, contador: 'Días', visita: true },
-    PM: { nombre: 'Monitoreo de la producción', precio: 700, unidad: DIA, contador: 'Días', visita: true },
-    PSI: { nombre: 'Inspección pre-embarque', precio: 700, unidad: CONT, contador: 'Contenedores', visita: true },
-    CLS: { nombre: 'Supervisión de carga de contenedor', precio: 700, unidad: CONT, contador: 'Contenedores', visita: true },
+    DSA: { nombre: 'Verificación digital', precio: 359, unidad: 'por proveedor', contador: 'Proveedores' },
+    OSA: { nombre: 'Auditoría en fábrica', precio: 948, unidad: 'por auditoría', contador: 'Fábricas', visita: true },
+    CSA: { nombre: 'Auditoría social', precio: 948, unidad: 'por auditoría', contador: 'Fábricas', visita: true },
+    PPI: { nombre: 'Inspección previa a la producción', precio: 689, unidad: DIA, contador: 'Días', visita: true },
+    FAI: { nombre: 'Inspección de primeros artículos', precio: 689, unidad: DIA, contador: 'Días', visita: true },
+    DPI: { nombre: 'Inspección durante la producción', precio: 689, unidad: DIA, contador: 'Días', visita: true },
+    PM: { nombre: 'Monitoreo de la producción', precio: 689, unidad: DIA, contador: 'Días', visita: true },
+    PSI: { nombre: 'Inspección pre-embarque', precio: 689, unidad: CONT, contador: 'Contenedores', visita: true },
+    CLS: { nombre: 'Supervisión de carga de contenedor', precio: 689, unidad: CONT, contador: 'Contenedores', visita: true },
     LT: { nombre: 'Pruebas de laboratorio', precio: null },
     MARCA: {
-      nombre: 'Creación de marca propia', precio: null, llamada: true, tarifa: 'Se define según su proyecto y su presupuesto',
+      nombre: 'Creación de marca propia', precio: null, llamada: true, tarifa: 'Desde $5,000 USD, según su proyecto y su presupuesto',
       sinProveedor: true, archivos: true, presupuesto: true, leyenda: 'Su proyecto',
       producto: 'Producto o tipo de marca', detalle: 'Cuéntenos su proyecto'
     },
