@@ -11,7 +11,7 @@
   var RESULTADOS = {
     aprobar: {
       sello: 'Aprobar',
-      frase: 'Todo coincide con lo que el proveedor le dijo. Puede avanzar con la orden.',
+      frase: 'La empresa está registrada, al día y sin alertas.',
       filas: [
         ['Registro oficial de la empresa', 'Confirmado', 'ok'],
         ['Licencia comercial', 'Vigente', 'ok'],
@@ -21,7 +21,7 @@
     },
     corregir: {
       sello: 'Corregir',
-      frase: 'La empresa existe y está al día, pero tiene dos demandas abiertas. Pida explicaciones y garantías antes de girar.',
+      frase: 'La empresa está registrada y al día. Tiene dos demandas abiertas.',
       filas: [
         ['Registro oficial de la empresa', 'Confirmado', 'ok'],
         ['Licencia comercial', 'Vigente', 'ok'],
@@ -31,7 +31,7 @@
     },
     detener: {
       sello: 'Detener',
-      frase: 'La empresa figura en la lista nacional de morosidad. No le recomendamos enviar dinero.',
+      frase: 'La empresa figura en la lista nacional de morosidad y tiene cinco demandas abiertas.',
       filas: [
         ['Registro oficial de la empresa', 'Confirmado', 'ok'],
         ['Licencia comercial', 'Vigente', 'ok'],
@@ -157,8 +157,8 @@
       el('total').textContent = 'A cotizar';
       el('pedido-pagar').textContent = s.llamada ? 'Pedir una llamada' : 'Enviar solicitud';
       el('pedido-seguro').textContent = s.llamada
-        ? 'Le escribimos para agendar la llamada. No se cobra nada todavía.'
-        : 'Le respondemos por correo con el valor. No se cobra nada todavía.';
+        ? 'Le escribimos para agendar la llamada. No se realiza ningún cobro en este paso.'
+        : 'Le respondemos por correo con el valor. No se realiza ningún cobro en este paso.';
       return;
     }
 
@@ -170,7 +170,7 @@
     if (fuera) {
       el('resumen-nota').textContent = 'Fuera de Zhejiang, Jiangsu y Shanghái se suman viáticos y traslado. Le confirmamos ese valor por escrito antes de hacer cualquier cobro.';
       el('pedido-pagar').textContent = 'Enviar solicitud';
-      el('pedido-seguro').textContent = 'Primero le confirmamos el valor final. No se cobra nada todavía.';
+      el('pedido-seguro').textContent = 'Primero le confirmamos el valor final. No se realiza ningún cobro en este paso.';
     } else {
       el('pedido-pagar').textContent = 'Pagar ' + dinero(s.precio * cantidad);
       el('pedido-seguro').textContent = 'Pago seguro en la pasarela. Este portal nunca ve ni guarda los datos de su tarjeta.';
