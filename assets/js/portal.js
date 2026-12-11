@@ -168,7 +168,7 @@
     el('total').textContent = dinero(s.precio * cantidad);
 
     if (fuera) {
-      el('resumen-nota').textContent = 'Fuera de Zhejiang, Jiangsu y Shanghái se suman viáticos y traslado. Le confirmamos ese valor por escrito antes de cobrarle.';
+      el('resumen-nota').textContent = 'Fuera de Zhejiang, Jiangsu y Shanghái se suman viáticos y traslado. Le confirmamos ese valor por escrito antes de hacer cualquier cobro.';
       el('pedido-pagar').textContent = 'Enviar solicitud';
       el('pedido-seguro').textContent = 'Primero le confirmamos el valor final. No se cobra nada todavía.';
     } else {

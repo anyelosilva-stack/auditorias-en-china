@@ -249,8 +249,7 @@ h3 { font-family: var(--f-titulo); font-weight: 500; font-size: 1.45rem; line-he
 
 /* ---------- Veredictos ---------- */
 .veredictos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.veredicto { border-radius: 16px; padding: 30px 28px; }
-.veredicto p { margin-top: 20px; color: var(--tinta); }
+.veredicto { border-radius: 16px; padding: 40px 28px; display: grid; place-items: center; }
 .veredicto .sello { transform: rotate(-4deg); }
 .veredicto--aprobar { background: var(--verde-suave); }
 .veredicto--aprobar .sello { color: var(--verde); }
